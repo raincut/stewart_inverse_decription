@@ -1,0 +1,27 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+    use_sim_time: True
+    stewart_rod_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    rod_velocity_controller:
+      type: position_controllers/JointGroupPositionController
+      # type: effort_controllers/JointGroupEffortController
+
+rod_velocity_controller:
+  ros__parameters:
+    joints: 
+      - s1
+      - s2
+      - s3
+      - s4
+      - s5
+      - s6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+      - effort
+
+# ros2 topic pub /position_controllers/commands std_msgs/msg/Float64MultiArray "{data: [0.19]}"
